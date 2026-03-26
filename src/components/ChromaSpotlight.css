@@ -1,0 +1,72 @@
+/* Radial spotlight + grayscale veil (Chroma-style), tuned for light UI cards */
+
+.service-chroma-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
+  backdrop-filter: grayscale(0.7) brightness(0.94);
+  -webkit-backdrop-filter: grayscale(0.7) brightness(0.94);
+  background: rgba(255, 255, 255, 0.001);
+
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    transparent 14%,
+    rgba(0, 0, 0, 0.08) 28%,
+    rgba(0, 0, 0, 0.2) 42%,
+    rgba(0, 0, 0, 0.34) 56%,
+    rgba(0, 0, 0, 0.5) 72%,
+    rgba(0, 0, 0, 0.66) 86%,
+    white 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    transparent 14%,
+    rgba(0, 0, 0, 0.08) 28%,
+    rgba(0, 0, 0, 0.2) 42%,
+    rgba(0, 0, 0, 0.34) 56%,
+    rgba(0, 0, 0, 0.5) 72%,
+    rgba(0, 0, 0, 0.66) 86%,
+    white 100%
+  );
+}
+
+.service-chroma-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: inherit;
+  backdrop-filter: grayscale(0.7) brightness(0.94);
+  -webkit-backdrop-filter: grayscale(0.7) brightness(0.94);
+  background: rgba(255, 255, 255, 0.001);
+
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    white 0%,
+    white 14%,
+    rgba(255, 255, 255, 0.9) 28%,
+    rgba(255, 255, 255, 0.78) 42%,
+    rgba(255, 255, 255, 0.64) 56%,
+    rgba(255, 255, 255, 0.48) 72%,
+    rgba(255, 255, 255, 0.3) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    white 0%,
+    white 14%,
+    rgba(255, 255, 255, 0.9) 28%,
+    rgba(255, 255, 255, 0.78) 42%,
+    rgba(255, 255, 255, 0.64) 56%,
+    rgba(255, 255, 255, 0.48) 72%,
+    rgba(255, 255, 255, 0.3) 86%,
+    transparent 100%
+  );
+
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
